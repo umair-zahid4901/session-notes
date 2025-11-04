@@ -120,6 +120,10 @@ export function NoteForm({onSubmit}: NoteFormProps): JSX.Element {
           InputLabelProps={{
             shrink: true,
           }}
+          inputProps={{
+            min: getTodayDate(),
+          }}
+          helperText="Select today or a future date"
         />
 
         <Box sx={{position: 'relative'}}>
