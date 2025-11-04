@@ -1,7 +1,6 @@
 {
-  "compilerOptions": {
-    "lib": ["deno.window"],
-    "strict": true
-  }
+ "compilerOptions": {
+  "lib": ["deno.window"],
+  "strict": true
+ }
 }
-

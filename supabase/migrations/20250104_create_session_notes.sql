@@ -16,12 +16,11 @@ ALTER TABLE session_notes ENABLE ROW LEVEL SECURITY;
 
 -- Create policy to allow all operations (for demo purposes)
 -- In production, you would restrict this to authenticated users
-CREATE POLICY "Allow all operations on session_notes" 
-  ON session_notes 
-  FOR ALL 
-  USING (true) 
+CREATE POLICY "Allow all operations on session_notes"
+  ON session_notes
+  FOR ALL
+  USING (true)
   WITH CHECK (true);
 
 -- Alternative: To disable RLS entirely for demo, uncomment the line below and comment out the policy above
 -- ALTER TABLE session_notes DISABLE ROW LEVEL SECURITY;
-

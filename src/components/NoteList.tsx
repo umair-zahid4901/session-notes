@@ -1,6 +1,6 @@
 // NoteList component - displays list of all session notes
 
-import {useState} from 'react'
+import {useState, type JSX} from 'react'
 import {Box, CircularProgress, Typography, Alert} from '@mui/material'
 import {NoteCard} from './NoteCard'
 import {DeleteConfirmDialog} from './DeleteConfirmDialog'
@@ -129,4 +129,3 @@ export function NoteList({
     </Box>
   )
 }
-

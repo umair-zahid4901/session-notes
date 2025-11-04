@@ -151,4 +151,3 @@ serve(async (req) => {
     })
   }
 })
-

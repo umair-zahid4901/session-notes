@@ -27,18 +27,18 @@ function App() {
      </Alert>
     )}
 
-   <div className="form-container">
-    <NoteForm onSubmit={createNote} />
-   </div>
+    <div className="form-container">
+     <NoteForm onSubmit={createNote} />
+    </div>
 
-   <div className="form-container">
-    <NoteList
-     notes={notes}
-     loading={loading}
-     error={null}
-     onDelete={deleteNote}
-    />
-   </div>
+    <div className="form-container">
+     <NoteList
+      notes={notes}
+      loading={loading}
+      error={null}
+      onDelete={deleteNote}
+     />
+    </div>
    </Container>
   </div>
  );

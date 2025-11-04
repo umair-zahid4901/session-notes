@@ -8,6 +8,7 @@ import {
   DialogActions,
   Button,
 } from '@mui/material'
+import type { JSX } from "react"
 
 interface DeleteConfirmDialogProps {
   open: boolean
@@ -42,4 +43,3 @@ export function DeleteConfirmDialog({
     </Dialog>
   )
 }
-

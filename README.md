@@ -81,17 +81,20 @@ npm install
 #### Deploy the Edge Function
 
 Install Supabase CLI:
+
 ```bash
 npm install -g supabase
 ```
 
 Login and link your project:
+
 ```bash
 supabase login
 supabase link --project-ref YOUR_PROJECT_REF
 ```
 
 Deploy the validation function:
+
 ```bash
 supabase functions deploy validate-session-note
 ```
@@ -102,12 +105,14 @@ See `supabase/README.md` for more details.
 
 1. Copy `.env.local` template (already created)
 2. Get your Supabase credentials:
+
    - Go to **Project Settings** → **API** in Supabase dashboard
    - Copy your **Project URL** and **anon/public key**
 
 3. Update `.env.local`:
+
 ```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_URL=https://wpwfrbarcrzpgwmowlaq.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
@@ -124,6 +129,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 ### Creating a Note
 
 1. Fill in the form:
+
    - **Client Name**: Name of the client
    - **Session Date**: Date of the session
    - **Quick Notes**: Session notes (max 500 characters)
@@ -201,18 +207,22 @@ session_notes (
 ## Troubleshooting
 
 ### "Missing Supabase environment variables" error
+
 - Make sure `.env.local` exists and has valid credentials
 - Restart the dev server after updating `.env.local`
 
 ### Edge function validation fails
+
 - Ensure the edge function is deployed: `supabase functions list`
 - Check edge function logs in Supabase dashboard
 
 ### Database connection errors
+
 - Verify your Supabase project is active
 - Check that RLS policies are configured correctly
 
 ### Notes not appearing
+
 - Open browser console for errors
 - Verify the database table was created correctly
 - Check that your `.env.local` credentials are correct

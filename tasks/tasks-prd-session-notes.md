@@ -109,6 +109,7 @@ Generated from: `prd-session-notes.md`
 
 **Status:** ✅ All Tasks Complete - Implementation Finished!
 **Next Steps for User:**
+
 1. Set up a Supabase project at https://supabase.com
 2. Run the SQL migration from `supabase/migrations/20250104_create_session_notes.sql`
 3. Deploy the edge function using instructions in `supabase/README.md`
