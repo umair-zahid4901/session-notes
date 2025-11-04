@@ -12,11 +12,13 @@ interface NoteCardProps {
 
 export function NoteCard({note, onDelete}: NoteCardProps): JSX.Element {
   const truncateNotes = (text: string, maxLength: number): string => {
-    if (text.length <= maxLength) {
+    if (!text || text.length <= maxLength) {
       return text
     }
-    return text.substring(0, maxLength) + '...'
+    return text.substring(0, maxLength).trim() + '...'
   }
+
+  const truncatedNotes = truncateNotes(note.notes, 100)
 
   return (
     <Card sx={{mb: 2}}>
@@ -38,8 +40,8 @@ export function NoteCard({note, onDelete}: NoteCardProps): JSX.Element {
               min
             </Typography>
 
-            <Typography variant="body1" sx={{mt: 1}}>
-              {truncateNotes(note.notes, 100)}
+            <Typography variant="body1" sx={{mt: 1, wordBreak: 'break-word'}}>
+              {truncatedNotes}
             </Typography>
           </Box>
 
