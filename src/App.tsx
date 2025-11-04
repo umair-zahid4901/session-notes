@@ -1,34 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// Main application component - Session Notes
 
-function App() {
-  const [count, setCount] = useState(0)
+import {Container, Typography, Box, Alert} from '@mui/material'
+import {NoteForm} from './components/NoteForm'
+import {NoteList} from './components/NoteList'
+import {useSessionNotes} from './hooks/useSessionNotes'
+
+function App(): JSX.Element {
+  const {notes, loading, error, createNote, deleteNote} = useSessionNotes()
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <Container maxWidth="md" sx={{py: 4}}>
+      <Box sx={{mb: 4, textAlign: 'center'}}>
+        <Typography variant="h3" component="h1" gutterBottom>
+          Session Notes
+        </Typography>
+        <Typography variant="body1" color="text.secondary">
+          Manage your therapy session notes
+        </Typography>
+      </Box>
+
+      {error && (
+        <Alert severity="error" sx={{mb: 3}}>
+          {error}
+        </Alert>
+      )}
+
+      <NoteForm onSubmit={createNote} />
+
+      <NoteList
+        notes={notes}
+        loading={loading}
+        error={null}
+        onDelete={deleteNote}
+      />
+    </Container>
   )
 }
 
