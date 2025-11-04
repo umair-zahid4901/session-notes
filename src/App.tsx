@@ -7,27 +7,29 @@ import {useSessionNotes} from './hooks/useSessionNotes';
 import './App.css';
 
 function App() {
-  const {notes, loading, error, createNote, deleteNote} = useSessionNotes();
+ const {notes, loading, error, createNote, deleteNote} = useSessionNotes();
 
-  return (
-    <div className="app-root">
-      <Container maxWidth="md" sx={{py: 4}}>
-   <Box sx={{mb: 4, textAlign: 'center'}}>
-    <Typography variant="h3" component="h1" gutterBottom>
-     Session Notes
-    </Typography>
-    <Typography variant="body1" color="text.secondary">
-     Manage your therapy session notes
-    </Typography>
-   </Box>
+ return (
+  <div className="app-root">
+   <Container maxWidth="md" sx={{py: 4}}>
+    <Box sx={{mb: 4, textAlign: 'center'}}>
+     <Typography variant="h3" component="h1" gutterBottom>
+      Session Notes
+     </Typography>
+     <Typography variant="body1" color="text.secondary">
+      Manage your therapy session notes
+     </Typography>
+    </Box>
 
-   {error && (
-    <Alert severity="error" sx={{mb: 3}}>
-     {error}
-    </Alert>
+    {error && (
+     <Alert severity="error" sx={{mb: 3}}>
+      {error}
+     </Alert>
    )}
 
-   <NoteForm onSubmit={createNote} />
+   <div className="form-container">
+    <NoteForm onSubmit={createNote} />
+   </div>
 
     <NoteList
      notes={notes}
@@ -35,9 +37,9 @@ function App() {
      error={null}
      onDelete={deleteNote}
     />
-      </Container>
-    </div>
-  );
+   </Container>
+  </div>
+ );
 }
 
 export default App;
