@@ -1,0 +1,378 @@
+---
+alwaysApply: true
+---
+
+# Project: Session Notes
+
+## Tech Stack
+
+- Frontend: React 18+ with TypeScript
+- UI Library: Material-UI (MUI) v5
+- Routing: React Router v6
+- Backend: Supabase (database + edge functions)
+- Build Tool: Vite
+
+## Code Organization
+
+### Project Structure
+
+- `/src/components/` - Reusable UI components (presentational)
+- `/src/hooks/` - Custom React hooks
+- `/src/services/` - API calls and external service integrations
+- `/src/types/` - TypeScript type definitions and interfaces
+- `/src/utils/` - Pure utility functions
+- `/src/pages/` - Route-based page components
+- `/supabase/functions/` - Edge functions
+
+### Separation of Concerns
+
+- Components should focus on presentation and user interaction
+- Business logic belongs in custom hooks
+- API calls should be isolated in service files
+- Keep components small and focused (< 200 lines)
+- Extract reusable logic into custom hooks
+
+## TypeScript Standards
+
+### Strict Typing
+
+- NEVER use `any` type - use `unknown` if type is truly unknown
+- Always define explicit return types for functions
+- Use strict mode in tsconfig.json
+- Prefer interfaces for object shapes, types for unions/primitives
+- Use generic types for reusable components and hooks
+
+### Type Definitions
+
+```typescript
+// ✅ Good
+interface User {
+ id: string;
+ email: string;
+ createdAt: Date;
+}
+
+function getUser(id: string): Promise<User | null> {
+ // ...
+}
+
+// ❌ Bad
+function getUser(id: any): any {
+ // ...
+}
+```
+
+### Type Imports
+
+- Use `import type` for type-only imports
+- Co-locate types with their components when specific to one file
+- Share common types via `/src/types/index.ts`
+
+## React Best Practices
+
+### Component Structure
+
+```typescript
+// 1. Imports (external, then internal)
+// 2. Type definitions
+// 3. Component definition
+// 4. Styled components / styles (if any)
+// 5. Export
+```
+
+### Hooks Usage
+
+- Follow Rules of Hooks (no conditionals, loops)
+- Custom hooks should start with `use` prefix
+- Keep hooks focused and single-purpose
+- Return objects from hooks, not arrays (except for simple pairs)
+
+### Performance
+
+- Use `React.memo()` for expensive components
+- Memoize callbacks with `useCallback` when passed to child components
+- Memoize computed values with `useMemo` for expensive calculations
+- Avoid creating functions/objects inside render
+
+## Material-UI Guidelines
+
+### Component Usage
+
+- Use MUI components consistently throughout the app
+- Leverage MUI's theme system for colors, spacing, breakpoints
+- Use `sx` prop for component-specific styles
+- Create custom theme in `/src/theme.ts`
+
+### Styling Approach
+
+```typescript
+// ✅ Preferred: sx prop for one-off styles
+<Box sx={{ mt: 2, display: 'flex', gap: 2 }}>
+
+// ✅ Good: styled() for reusable styled components
+const StyledCard = styled(Card)(({ theme }) => ({
+  padding: theme.spacing(2),
+}));
+
+// ❌ Avoid: Inline styles
+<Box style={{ marginTop: '16px' }}>
+```
+
+### Responsive Design
+
+- Use MUI breakpoints: `xs`, `sm`, `md`, `lg`, `xl`
+- Make all layouts mobile-first responsive
+- Test on multiple screen sizes
+
+## Error Handling
+
+### API Calls
+
+```typescript
+// ✅ Always handle errors gracefully
+try {
+ const data = await fetchData();
+ return {data, error: null};
+} catch (error) {
+ console.error('Failed to fetch data:', error);
+ return {
+  data: null,
+  error: error instanceof Error ? error.message : 'Unknown error'
+ };
+}
+```
+
+### User Feedback
+
+- Show loading states during async operations
+- Display error messages in user-friendly language
+- Use MUI Snackbar/Alert for notifications
+- Never expose technical error details to users
+
+### Error Boundaries
+
+- Wrap main app sections with error boundaries
+- Provide fallback UI for caught errors
+- Log errors for debugging
+
+## Supabase Integration
+
+### Client Setup
+
+- Initialize Supabase client in `/src/services/supabase.ts`
+- Use environment variables for credentials (never hardcode)
+- Export typed client for use across app
+
+### Database Operations
+
+```typescript
+// ✅ Use proper TypeScript types from database
+import {Database} from '@/types/supabase';
+const supabase = createClient<Database>(url, key);
+
+// ✅ Handle errors from Supabase
+const {data, error} = await supabase.from('sessions').select('*');
+
+if (error) {
+ throw new Error(error.message);
+}
+```
+
+### Edge Functions
+
+- Keep edge functions focused and lightweight
+- Use proper CORS headers
+- Return consistent response format (e.g., `{ data, error }`)
+- Handle authentication in edge functions
+- Test edge functions locally with Supabase CLI
+
+### Real-time Subscriptions
+
+- Clean up subscriptions in useEffect cleanup
+- Handle reconnection gracefully
+- Type subscription payloads properly
+
+## State Management
+
+### Local State
+
+- Use `useState` for component-local state
+- Use `useReducer` for complex state logic
+- Keep state as close to where it's used as possible
+
+### Form State
+
+- Use controlled components for forms
+- Validate inputs before submission
+- Show validation errors clearly
+
+### Server State
+
+- Consider React Query or SWR for advanced caching needs
+- Keep server state separate from client state
+- Handle stale data appropriately
+
+## Code Quality
+
+### Naming Conventions
+
+- Components: PascalCase (e.g., `UserProfile`)
+- Functions/variables: camelCase (e.g., `handleSubmit`)
+- Constants: UPPER_SNAKE_CASE (e.g., `API_URL`)
+- Types/Interfaces: PascalCase (e.g., `UserData`)
+- Files: Match component name or use kebab-case
+
+### Comments
+
+- Write self-documenting code (clear names > comments)
+- Add comments for complex business logic
+- Use JSDoc for public APIs and utility functions
+- Avoid obvious comments
+
+### Code Review Checklist
+
+- [ ] No `any` types used
+- [ ] Error handling implemented
+- [ ] Loading states shown
+- [ ] Responsive on mobile
+- [ ] Types exported and reusable
+- [ ] No console.logs in production code
+- [ ] MUI components used consistently
+
+## Performance & Optimization
+
+### Bundle Size
+
+- Lazy load routes with `React.lazy()`
+- Code split large features
+- Tree-shake unused MUI components
+- Optimize images and assets
+
+### Network
+
+- Minimize API calls
+- Cache responses when appropriate
+- Use pagination for large datasets
+- Implement debouncing for search inputs
+
+## Security
+
+### Authentication
+
+- Use Supabase Auth properly
+- Store tokens securely
+- Implement proper session management
+- Check auth state before protected operations
+
+### Data Validation
+
+- Validate on both client and server
+- Sanitize user inputs
+- Use Supabase RLS (Row Level Security)
+- Never trust client-side validation alone
+
+## Testing (When Applicable)
+
+### Unit Tests
+
+- Test utility functions and hooks
+- Mock Supabase client in tests
+- Test error scenarios
+
+### Integration Tests
+
+- Test critical user flows
+- Test form submissions
+- Test error handling
+
+## Accessibility
+
+### ARIA & Semantics
+
+- Use semantic HTML elements
+- Add proper ARIA labels
+- Ensure keyboard navigation works
+- Test with screen readers
+
+### UX Standards
+
+- Provide clear visual feedback for actions
+- Use consistent spacing and layouts
+- Make clickable areas large enough (44x44px minimum)
+- Support dark mode via MUI theme
+
+## Development Workflow
+
+### Environment Variables
+
+```typescript
+// .env.local
+VITE_SUPABASE_URL = your - url;
+VITE_SUPABASE_ANON_KEY = your - key;
+```
+
+### Git Practices
+
+- Write clear commit messages
+- Keep commits focused and atomic
+- Don't commit secrets or env files
+- Review changes before committing
+
+## Common Patterns
+
+### Custom Hook Example
+
+```typescript
+export function useSession(sessionId: string) {
+ const [session, setSession] = useState<Session | null>(null);
+ const [loading, setLoading] = useState(true);
+ const [error, setError] = useState<string | null>(null);
+
+ useEffect(() => {
+  async function fetchSession() {
+   try {
+    const data = await getSession(sessionId);
+    setSession(data);
+   } catch (err) {
+    setError(err instanceof Error ? err.message : 'Failed to load session');
+   } finally {
+    setLoading(false);
+   }
+  }
+  fetchSession();
+ }, [sessionId]);
+
+ return {session, loading, error};
+}
+```
+
+### Service Layer Example
+
+```typescript
+// src/services/sessions.ts
+import {supabase} from './supabase';
+import type {Session} from '@/types';
+
+export async function getSessions(): Promise<Session[]> {
+ const {data, error} = await supabase
+  .from('sessions')
+  .select('*')
+  .order('created_at', {ascending: false});
+
+ if (error) throw error;
+ return data;
+}
+```
+
+## AI Assistant Instructions
+
+When helping with this project:
+
+1. Always suggest fully typed TypeScript code
+2. Use MUI components instead of custom HTML/CSS
+3. Follow the project structure outlined above
+4. Include error handling in all async operations
+5. Write clean, readable, maintainable code
+6. Suggest performance optimizations when relevant
+7. Consider mobile responsiveness in all UI suggestions
+8. Use Supabase best practices for database operations
