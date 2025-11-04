@@ -38,6 +38,13 @@ export function NoteForm({onSubmit}: NoteFormProps): JSX.Element {
       return
     }
 
+    // Validate client name contains only letters, spaces, hyphens, and apostrophes
+    const namePattern = /^[a-zA-Z\s'-]+$/
+    if (!namePattern.test(clientName.trim())) {
+      setError('Client name should only contain letters')
+      return
+    }
+
     if (!sessionDate) {
       setError('Session date is required')
       return
@@ -106,6 +113,7 @@ export function NoteForm({onSubmit}: NoteFormProps): JSX.Element {
           required
           margin="normal"
           disabled={loading}
+          helperText="Letters only (no numbers)"
         />
 
         <TextField
@@ -175,4 +183,3 @@ export function NoteForm({onSubmit}: NoteFormProps): JSX.Element {
     </Paper>
   )
 }
-

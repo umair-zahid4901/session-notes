@@ -64,6 +64,22 @@ serve(async (req) => {
       })
     }
 
+    // Validate client name contains only letters, spaces, hyphens, and apostrophes
+    const namePattern = /^[a-zA-Z\s'-]+$/
+    if (!namePattern.test(noteData.client_name.trim())) {
+      const result: ValidationResult = {
+        valid: false,
+        error: 'Client name should only contain letters',
+      }
+      return new Response(JSON.stringify(result), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*',
+        },
+      })
+    }
+
     // Validate notes
     if (!noteData.notes || noteData.notes.trim().length === 0) {
       const result: ValidationResult = {
