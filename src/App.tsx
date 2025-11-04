@@ -9,7 +9,16 @@ function App(): JSX.Element {
   const {notes, loading, error, createNote, deleteNote} = useSessionNotes()
 
   return (
-    <Container maxWidth="md" sx={{py: 4}}>
+    <Container
+      maxWidth="md"
+      sx={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        py: 4,
+      }}
+    >
       <Box sx={{mb: 4, textAlign: 'center'}}>
         <Typography variant="h3" component="h1" gutterBottom>
           Session Notes
